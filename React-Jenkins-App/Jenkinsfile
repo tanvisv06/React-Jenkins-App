@@ -1,7 +1,7 @@
 pipeline{
     agent any
     stages{
-             stage('install tools'){
+             stage('install tools')
              steps{
                 dir('React-Jenkins-App/'){  
             sh "sudo apt update" 
@@ -39,5 +39,6 @@ pipeline{
             }    
         }
 }        
-           
+        }
 }
+             
