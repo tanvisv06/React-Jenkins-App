@@ -3,6 +3,7 @@ pipeline{
     stages{
              stage('install tools'){
              steps{
+                dir('React-Jenkins-App/'){  
             sh "sudo apt update" 
             sh "sudo apt install nodejs npm nginx -y"
         echo "nodejs, npm, and nginx installed successfully"
@@ -12,7 +13,10 @@ pipeline{
 
              stage('install dependencies'){
                 steps{
+                    dir('React-Jenkins-App/'){
+            sh "cd React-Jenkins-App/  "
             sh "npm install"
+            
             echo "dependencies installed successfully"
                 }
             }
@@ -20,6 +24,7 @@ pipeline{
 
         stage('build'){
             steps{
+                dir('React-Jenkins-App/'){
             sh "npm run build"
             echo "build completed successfully"
             }
@@ -27,6 +32,7 @@ pipeline{
 
          stage('deploy'){
             steps{
+                dir('React-Jenkins-App/'){
             sh "sudo cp -r dist/* /var/www/html/"
             sh "sudo systemctl restart nginx"
             echo "deployment completed successfully"
@@ -34,4 +40,4 @@ pipeline{
         }
 }        
            
-}
+}git
